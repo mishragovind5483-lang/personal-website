@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parag Restaurant | Ranopali Ayodhya</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <h1>PARAG RESTAURANT</h1>
+    <p>Ranopali, Ayodhya</p>
+  </div>
+  <div class="table-info">
+    Table No. <strong id="tableNumber">1</strong>
+  </div>
+</header>
+
+<section class="hero">
+  <h2>Welcome to Parag Restaurant</h2>
+  <p>Delicious food, memorable moments.</p>
+</section>
+
+<main>
+  <section class="menu-section">
+    <h2>Our Menu</h2>
+    <div id="menu" class="menu-grid"></div>
+  </section>
+
+  <aside class="cart">
+    <h2>Your Order</h2>
+    <div id="cartItems">
+      <p>Your cart is empty.</p>
+    </div>
+
+    <div class="bill">
+      <p>Subtotal: <span id="subtotal">₹0</span></p>
+      <p>GST (5%): <span id="gst">₹0</span></p>
+      <h3>Total: <span id="total">₹0</span></h3>
+    </div>
+
+    <h3>Payment Method</h3>
+    <label>
+      <input type="radio" name="payment" value="UPI" checked>
+      UPI Payment
+    </label>
+    <label>
+      <input type="radio" name="payment" value="Cash">
+      Cash
+    </label>
+
+    <button class="order-btn" onclick="placeOrder()">
+      Place Order
+    </button>
+
+    <button class="print-btn" onclick="printBill()">
+      Print Bill
+    </button>
+
+    <button class="clear-btn" onclick="clearCart()">
+      Clear Cart
+    </button>
+  </aside>
+</main>
+
+<section class="qr-section">
+  <h2>Restaurant Table QR Generator</h2>
+  <p>Select a table to generate its QR code.</p>
+
+  <select id="qrTable">
+    <option value="1">Table 1</option>
+    <option value="2">Table 2</option>
+    <option value="3">Table 3</option>
+    <option value="4">Table 4</option>
+    <option value="5">Table 5</option>
+    <option value="6">Table 6</option>
+    <option value="7">Table 7</option>
+    <option value="8">Table 8</option>
+  </select>
+
+  <button onclick="generateQR()">Generate QR</button>
+  <div id="qrcode"></div>
+  <button onclick="downloadQR()">Download QR</button>
+</section>
+
+<section id="billReceipt" class="receipt">
+  <h2>PARAG RESTAURANT</h2>
+  <p>Ranopali, Ayodhya, Uttar Pradesh</p>
+  <hr>
+  <p id="receiptTable"></p>
+  <p id="receiptDate"></p>
+  <hr>
+  <div id="receiptItems"></div>
+  <hr>
+  <p id="receiptSubtotal"></p>
+  <p id="receiptGST"></p>
+  <h3 id="receiptTotal"></h3>
+  <p id="receiptPayment"></p>
+  <hr>
+  <p>Thank you for visiting!</p>
+  <p>Visit Again ❤️</p>
+</section>
+
+<footer>
+  <h3>PARAG RESTAURANT</h3>
+  <p>Ranopali, Ayodhya</p>
+  <p>For assistance, contact our manager.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
